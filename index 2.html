@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Tik</title>
+<meta name="claude:search" content="A Thai birthday greeting for Tik in an original pixel block-world style. Tap blocks to mine them, then read the wish with pixel stickers and a gently moving cake.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#14163a,#35286b 60%,#7a4a86);color:#fff;font-family:'Chakra Petch',sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:420px;margin:auto;padding:24px 16px 40px}
+h1{font-family:'Press Start 2P',monospace;font-size:20px;line-height:1.7;color:#ffd84a;text-shadow:3px 3px 0 #000;margin:12px 0}
+p{font-size:18px;line-height:1.7;margin:8px 0}
+.hide{display:none}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);border:6px solid #000;margin:18px 0;background:#201a2e}
+.b{aspect-ratio:1;border:0;padding:0;cursor:pointer;position:relative;box-shadow:inset 4px 4px 0 #ffffff40,inset -4px -4px 0 #00000055}
+.b canvas,.st canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.b.h1:after,.b.h2:after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 47%,#000 47% 53%,transparent 53%)}
+.b.h2:after{background:linear-gradient(45deg,transparent 47%,#000 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 46%,#000 46% 54%,transparent 54%)}
+.b.gone{background:none!important;box-shadow:none;visibility:hidden}
+.bit{position:fixed;width:8px;height:8px;pointer-events:none;animation:fly .6s ease-in forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
+#bar{height:18px;border:3px solid #000;background:#222}
+#fill{height:100%;width:0;background:#63e06a;transition:width .2s}
+.card{background:#c6a06a;color:#2b1a0c;border:6px solid #5a3a1c;box-shadow:inset 0 0 0 4px #e3c58f,6px 6px 0 #0006;padding:18px 14px;margin:18px 0}
+.row{display:flex;justify-content:space-around;margin:16px 0}
+.st{width:60px;height:60px;animation:bob 1.6s steps(4) infinite alternate}
+.st:nth-child(even){animation-delay:-.8s}
+@keyframes bob{to{transform:translateY(-10px) rotate(6deg)}}
+#cake{width:220px;max-width:80%;image-rendering:pixelated;animation:sway 2s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg) scale(1.03)}}
+button.go{font:700 18px 'Chakra Petch';background:#54a83c;color:#fff;border:4px solid #000;box-shadow:inset 4px 4px 0 #ffffff50,inset -4px -4px 0 #0005;padding:12px 22px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.b{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.b:after{content:"";position:absolute;inset:0;pointer-events:none;background-size:100% 100%}
+.b.dig canvas{animation:hit .18s steps(2) infinite}
+.b.dig{outline:3px solid #fff;outline-offset:-3px}
+@keyframes hit{50%{transform:scale(.94)}}
+#inv{min-height:28px;border:3px solid #000;background:#0007;padding:4px}
+.b[data-c="1"]:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath stroke='black' fill='none' d='M7 7h2v2h2'/%3E%3C/svg%3E")}
+.b[data-c="2"]:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath stroke='black' fill='none' d='M7 7h2v2h2M9 7V5h2V3M7 9H5v2'/%3E%3C/svg%3E")}
+.b[data-c="3"]:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath stroke='black' fill='none' d='M7 7h2v2h2M9 7V5h2V3M7 9H5v2M5 7H3V5H1M9 9v3h2v4M7 7V4H5V0'/%3E%3C/svg%3E")}
+.b[data-c="4"]:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath stroke='black' fill='none' d='M7 7h2v2h2M9 7V5h2V3M7 9H5v2M5 7H3V5H1M9 9v3h2v4M7 7V4H5V0M11 7h3v2h2M5 11v2H2v3M11 3h3V0M3 7v2H0'/%3E%3C/svg%3E")}
+#grid{position:relative;background:none;touch-action:none}
+h1,p{text-shadow:2px 2px 0 #000}.card p{text-shadow:none}
+#grid.dark:after{content:"";position:absolute;inset:-6px;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent 50px,#000f 120px)}
+.item{margin:6px;min-height:80px}.item:disabled{opacity:.35}
+.water{height:220px;border:0;cursor:pointer;position:relative;background:repeating-linear-gradient(#2a7fc4 0 12px,#1f6aa8 12px 24px)}
+.water i{position:absolute;left:47%;top:40%;width:22px;height:22px;background:linear-gradient(#e33 50%,#fff 50%);border:3px solid #000;animation:bob 1s steps(3) infinite alternate}
+.water.bite i{top:62%;animation-duration:.15s}
+</style>
+</head>
+<body>
+<main>
+<section id="s1">
+  <h1 id="title"></h1>
+  <p id="goal"></p>
+  <div id="grid"></div>
+  <div id="bar"><div id="fill"></div></div>
+  <p id="msg"></p>
+  <div id="inv"></div>
+</section>
+<section id="s2" class="hide">
+  <h1>HAPPY<br>BIRTHDAY<br>TIK!</h1>
+  <div class="row" id="top"></div>
+  <canvas id="cake" width="24" height="22" aria-label="เค้กวันเกิดพิกเซล"></canvas>
+  <p id="hint">อธิษฐานก่อน แล้วกดเป่าเทียน</p>
+  <button class="go" id="blow">เป่าเทียน</button>
+  <div class="card">
+    <p><b>ปลดล็อกความสำเร็จ: โตขึ้นอีกหนึ่งเลเวล!</b></p>
+    <p>สุขสันต์วันเกิดนะ Tik ขอให้หลอดพลังชีวิตเต็มทุกวัน ขุดตรงไหนก็เจอเพชร เจอด่านยากก็มีเพื่อนร่วมทีมคอยช่วย</p>
+    <p>ขอให้โลกใบนี้ของ Tik สร้างอะไรก็สำเร็จ สุขภาพแข็งแรง เงินเต็มกระเป๋า และยิ้มได้เยอะ ๆ ตลอดปีเลย</p>
+  </div>
+  <div class="row" id="bot"></div>
+  <button class="go" id="again">เล่นอีกครั้ง</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function noise(c,cols,dots){c.width=c.height=16;const x=c.getContext('2d');for(let i=0;i<256;i++){x.fillStyle=cols[Math.random()*cols.length|0];x.fillRect(i%16,i>>4,1,1)}
+if(dots)[[3,3],[10,2],[7,8],[2,11],[11,11]].forEach(([i,j])=>{x.fillStyle='#0006';x.fillRect(i,j+1,3,2);x.fillStyle=dots;x.fillRect(i,j,3,2);x.fillStyle='#fff';x.fillRect(i,j,1,1)});
+if(cols[0]=='#54a83c')for(let i=0;i<16;i++)for(let j=4+(Math.random()*3|0);j<16;j++){x.fillStyle=['#8b5a33','#77492a','#9c6a3f'][Math.random()*3|0];x.fillRect(i,j,1,1)}}
+function crumbs(el,col){const r=el.getBoundingClientRect();for(let i=0;i<4;i++){const d=document.createElement('i');d.className='bit';d.style.cssText=`left:${r.left+Math.random()*r.width}px;top:${r.top+r.height/2}px;background:${col};--x:${Math.random()*90-45}px;--y:${20+Math.random()*60}px`;document.body.append(d);setTimeout(()=>d.remove(),600)}}
+let ac;function beep(f,t=.07){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.05;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch(e){}}
+/* name, colors, dots, hold ms, pitch */
+const T={wood:['ไม้',['#7a5228','#66421f','#8b6232'],0,1100,160],leaf:['ใบไม้',['#2f7d32','#3f9a3c','#256428'],0,400,320],grass:['หญ้า',['#54a83c','#68bd48','#468f32'],0,600,220],dirt:['ดิน',['#8b5a33','#77492a','#9c6a3f'],0,700,180],stone:['หิน',['#888','#777','#999'],0,1500,110],gem:['เพชร',['#888','#777','#999'],'#5ff0e8',2200,130],gold:['ทอง',['#888','#777','#999'],'#ffd84a',1900,120],chest:['หีบ',['#b07a2e','#c28a38','#9a6824'],'#333',2600,150]};
+let lv=0,left=0,inv={},timer=null,cur=null,tm=[];
+function stop(){clearInterval(timer);timer=null;if(cur){cur.el.dataset.c=0;cur.el.classList.remove('dig');cur=null}$('fill').style.width=0}
+function start(el,key,need){stop();cur={el};const t=T[key],t0=Date.now();let n=0;el.classList.add('dig');
+timer=setInterval(()=>{const q=(Date.now()-t0)/t[3];$('fill').style.width=Math.min(q,1)*100+'%';el.dataset.c=Math.min(4,1+Math.floor(q*4));
+if(n++%3==0){beep(t[4]+Math.random()*30,.04);crumbs(el,t[1][0])}
+if(q>=1){stop();el.classList.add('gone');for(let i=0;i<3;i++)crumbs(el,t[1][i]);beep(90,.15);if(navigator.vibrate)navigator.vibrate(40);
+inv[t[0]]=(inv[t[0]]||0)+1;$('inv').textContent='กระเป๋า: '+Object.entries(inv).map(([k,v])=>k+' ×'+v).join('  ');
+if(need&&key=='gem'||!need){if(--left==0)next();else $('msg').textContent='เหลืออีก '+left}}},60)}
+function bag(n){inv[n]=(inv[n]||0)+1;$('inv').textContent='กระเป๋า: '+Object.entries(inv).map(([k,v])=>k+' ×'+v).join('  ')}
+function say(t){$('msg').textContent=t}
+function el(txt,fn,cls){const e=document.createElement('button');e.className=cls;e.textContent=txt;e.onclick=()=>fn(e);$('grid').append(e);return e}
+function blocks(n,m,need){$('grid').style.gridTemplateColumns=`repeat(${n},1fr)`;const c=m.split(' ');left=need?c.filter(k=>k==need).length:c.filter(k=>k!='.').length;say('เหลืออีก '+left);
+c.forEach(k=>{if(k=='.'){$('grid').append(document.createElement('span'));return}
+const e=document.createElement('button'),cv=document.createElement('canvas');e.className='b';e.setAttribute('aria-label',T[k][0]);noise(cv,T[k][1],T[k][2]);e.append(cv);
+const go=ev=>{ev.preventDefault();if(!e.classList.contains('gone'))start(e,k,need)};
+e.onpointerdown=go;e.onpointerup=e.onpointerleave=e.onpointercancel=stop;e.oncontextmenu=ev=>ev.preventDefault();
+e.onkeydown=ev=>{if(ev.key==' '&&!ev.repeat)go(ev)};e.onkeyup=stop;$('grid').append(e)})}
+const L=[
+['ด่าน 1: ป่า','กดค้างตัดต้นไม้ให้หมด','linear-gradient(#6ab7ff,#cdeaff 70%,#3f8f35 70%)',()=>blocks(4,'leaf leaf leaf leaf leaf wood leaf leaf . wood . . . wood . .')],
+['ด่าน 2: ถ้ำมืด','ลากนิ้วส่องคบเพลิง แล้วกดค้างขุดเพชร 3 ก้อน','#08070b',()=>{blocks(4,'stone gem stone stone gold stone stone stone stone stone gold gem stone gem stone stone','gem');$('grid').classList.add('dark')}],
+['ด่าน 3: โต๊ะคราฟต์','แตะวัตถุดิบตามสูตรเค้ก: นม → น้ำตาล → ไข่ → ข้าวสาลี','linear-gradient(#5a3a1c,#2d1c0e)',()=>{$('grid').style.gridTemplateColumns='repeat(2,1fr)';const o=['นม','น้ำตาล','ไข่','ข้าวสาลี'];let n=0;say('สูตรยังว่าง');
+['ไข่','นม','ข้าวสาลี','น้ำตาล'].forEach(k=>el(k,e=>{if(k!=o[n]){beep(90,.2);say('ยังไม่ใช่ ลองอีกที');return}e.disabled=true;beep(400+n*120,.12);say('ใส่แล้ว: '+o.slice(0,++n).join(' + '));if(n==4){bag('เค้ก');next()}},'go item'))}],
+['ด่าน 4: ตกปลา','รอทุ่นจม แล้วรีบแตะน้ำ เพื่อตกกุญแจหีบ','linear-gradient(#ff9a5c,#ffd59a 40%,#2a6fb0 40%,#12406e)',()=>{$('grid').style.gridTemplateColumns='1fr';let bite=false;
+const w=el('',()=>{if(bite){bite=false;tm.forEach(clearTimeout);w.disabled=true;w.classList.remove('bite');bag('กุญแจ');next()}else say('ยังไม่กินเบ็ด รอก่อน')},'water');w.setAttribute('aria-label','น้ำ');w.innerHTML='<i></i>';
+const cast=()=>{say('กำลังรอ...');tm.push(setTimeout(()=>{bite=true;w.classList.add('bite');say('กินเบ็ดแล้ว! แตะเลย');beep(700,.15);tm.push(setTimeout(()=>{bite=false;w.classList.remove('bite');cast()},1300))},1500+Math.random()*2500))};cast()}],
+['ด่านสุดท้าย: หีบสมบัติ','กดค้างไขกุญแจเปิดหีบ','radial-gradient(circle,#6b3fa0,#0c0618 75%)',()=>blocks(3,'. . . . chest . . . .')]];
+function level(){const [a,b,bg,run]=L[lv];$('title').textContent=a;$('goal').textContent=b;document.body.style.background=bg;$('grid').className='';$('grid').innerHTML='';run()}
+function next(){[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.12),i*120));say('ผ่านแล้ว!');
+tm.push(setTimeout(()=>{if(++lv<L.length){level()}else{document.body.style.background='';$('s1').className='hide';$('s2').className='';scrollTo(0,0)}},1100))}
+function build(){stop();tm.forEach(clearTimeout);tm=[];lv=0;inv={};$('inv').textContent='';level()}
+$('grid').addEventListener('pointermove',e=>{const r=$('grid').getBoundingClientRect();$('grid').style.setProperty('--x',e.clientX-r.left+'px');$('grid').style.setProperty('--y',e.clientY-r.top+'px')});
+const art={gem:[['..aaaa..','.abbaaa.','abbaaaaa','aaaaaaac','.aaaaac.','..aaac..','...ac...','........'],{a:'#4fe0e0',b:'#d9ffff',c:'#238f9c'}],
+heart:[['.aa..aa.','abaaaaaa','abaaaaaa','aaaaaaaa','.aaaaaa.','..aaaa..','...aa...','........'],{a:'#ff4d6d',b:'#ffc2cf'}],
+pick:[['.aaaaa..','a....ba.','.....bba','....b.a.','...b..a.','..b...a.','.b......','b.......'],{a:'#5ff0e8',b:'#a9713f'}],
+chick:[['..aaaa..','.aaaaaa.','.abaaba.','.aaccaa.','aaaaaaaa','aaaaaaaa','.aaaaaa.','..c..c..'],{a:'#ffe25a',b:'#222',c:'#ff8b2b'}],
+star:[['...aa...','...aa...','aaaaaaaa','.aabbaa.','..aaaa..','.aaaaaa.','.aa..aa.','aa....aa'],{a:'#ffd84a',b:'#fff6c2'}]};
+function sticker(row,n){const d=document.createElement('div'),c=document.createElement('canvas'),[m,p]=art[n];d.className='st';c.width=c.height=8;const x=c.getContext('2d');m.forEach((l,j)=>[...l].forEach((k,i)=>{if(p[k]){x.fillStyle=p[k];x.fillRect(i,j,1,1)}}));d.append(c);$(row).append(d)}
+['gem','chick','heart'].forEach(n=>sticker('top',n));['pick','star','gem','chick'].forEach(n=>sticker('bot',n));
+let lit=true,f=0;const k=$('cake').getContext('2d');
+function R(c,x,y,w,h){k.fillStyle=c;k.fillRect(x,y,w,h)}
+function cake(){k.clearRect(0,0,24,22);R('#dfe6ee',1,20,22,2);R('#8b5a33',3,12,18,8);R('#ffb3c7',3,11,18,3);[4,8,13,18].forEach(x=>R('#ffb3c7',x,14,2,2));R('#fff1d6',3,17,18,1);
+[7,11,15].forEach((x,i)=>{R('#5ff0e8',x,7,2,4);R('#d93848',x,9,2,1);if(lit){const a=(f+i)%2;R('#ff8b2b',x,4+a,2,3-a);R('#ffe25a',x+a,5,1,2)}});f++}
+setInterval(cake,250);cake();
+$('blow').onclick=()=>{lit=!lit;cake();$('hint').textContent=lit?'อธิษฐานก่อน แล้วกดเป่าเทียน':'ขอให้คำอธิษฐานของ Tik เป็นจริง!';$('blow').textContent=lit?'เป่าเทียน':'จุดเทียนใหม่';if(!lit)[784,988,1319].forEach((q,n)=>setTimeout(()=>beep(q,.15),n*140))};
+$('again').onclick=()=>{build();lit=true;$('hint').textContent='อธิษฐานก่อน แล้วกดเป่าเทียน';$('blow').textContent='เป่าเทียน';$('s2').className='hide';$('s1').className='';scrollTo(0,0)};
+build();
+</script>
+</body>
+</html>
